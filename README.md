@@ -49,8 +49,10 @@ zur Verfügung gestellt.
 
 ## Installation
 
-Eine ausführliche Installationsanleitung im PDF-Format
-wird bereitgestellt.
+Eine ausführliche Installationsanleitung steht im PDF-Format
+zur Verfügung:
+
+[Installationsanleitung hm-print-extended (PDF)](Installation_hm-print%20extended.pdf)
 
 **Hinweis:** Vor der Installation sollte eine vollständige
 Sicherung der CCU erstellt werden.
