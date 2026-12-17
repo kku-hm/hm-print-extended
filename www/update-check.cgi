@@ -1,7 +1,7 @@
 #!/bin/tclsh
 
-set checkURL    "https://raw.githubusercontent.com/homematic-community/hm-print/master/VERSION"
-set downloadURL "https://github.com/homematic-community/hm-print/releases"
+set checkURL    "https://raw.githubusercontent.com/kku-hm/hm-print-extended/master/VERSION"
+set downloadURL "https://github.com/kku-hm/hm-print-extended/releases"
 
 catch {
   set input $env(QUERY_STRING)

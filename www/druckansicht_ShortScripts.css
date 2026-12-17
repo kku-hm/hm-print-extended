@@ -6644,3 +6644,4 @@ application {
     width: 29.7cm;
     word-wrap: break-word;
 }
+.hmPrintNotice{font:12px Arial,sans-serif;color:#111;background:#f5f5f5;border:1px solid #aaa;padding:8px;margin:8px 0}.hmPrintNotice p{margin:4px 0 0}@media print{.hmPrintNotice{display:none!important}}

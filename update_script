@@ -15,6 +15,11 @@ if [ $? -eq 1 ]; then
   mount /usr/local
 fi
 
+# Resolve paths relative to this installer.
+cd "$(dirname "$0")" || exit 1
+set -e
+mkdir -p "$RC_DIR" "$WWW_DIR" "$ADDON_DIR"
+printf 'Installation 2.9.10-beta started: %s; platform: %s\n' "$(date)" "$1" > "$ADDON_DIR/install.log"
 # Startscript anlegen
 cp -af rc.d/programmedrucken ${RC_DIR}/
 chmod +x ${RC_DIR}/programmedrucken
@@ -35,9 +40,24 @@ ln -sf ${ADDON_DIR}/VERSION ${WWW_DIR}/VERSION.txt
 rm -f ${WWW_DIR}/addon
 ln -sf ${ADDON_DIR} ${WWW_DIR}/addon
 
+# Verify installed payload before reporting success.
+for src in www/*; do
+  cmp "$src" "$WWW_DIR/${src##*/}" || exit 1
+done
+cmp rc.d/programmedrucken "$RC_DIR/programmedrucken" || exit 1
+cmp addon/VERSION "$ADDON_DIR/VERSION" || exit 1
+printf 'Installation verified: %s\n' "$(date)" >> "$ADDON_DIR/install.log"
 # sync filesystem to make sure all changes are written to disk
 sync
 
 if [ "$1" = "HM-RASPBERRYMATIC" ]; then
-  /etc/config/rc.d/programmedrucken start
+  if /etc/config/rc.d/programmedrucken start >> "$ADDON_DIR/install.log" 2>&1; then
+    echo "Immediate integration completed" >> "$ADDON_DIR/install.log"
+  else
+    echo "Immediate integration failed; reboot required" >> "$ADDON_DIR/install.log"
+  fi
+else
+  echo "Integration deferred to reboot" >> "$ADDON_DIR/install.log"
 fi
+
+exit 0
